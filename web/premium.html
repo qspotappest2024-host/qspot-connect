@@ -88,6 +88,21 @@
       </div>
     </div>
 
+    <!-- Pre-checkout subscription summary (BC BPCPA ss. 18.2–18.3). Dynamically
+         populated from get-pricing and updated whenever the user switches plans;
+         zero hardcoded prices or trial day counts. -->
+    <div id="key-terms" class="card hidden" style="margin-top:16px;text-align:left;font-size:0.84rem;line-height:1.55;">
+      <h3 style="margin:0 0 8px;font-size:0.95rem;" data-i18n="kt_h">Key Subscription Terms</h3>
+      <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;">
+        <li><strong data-i18n="kt_lbl_price">Price &amp; billing:</strong> <span id="kt-price">…</span></li>
+        <li id="kt-trial-row" class="hidden"><strong data-i18n="kt_lbl_trial">Free trial:</strong> <span id="kt-trial"></span></li>
+        <li><strong data-i18n="kt_lbl_renewal">Renewal:</strong> <span id="kt-renewal">…</span></li>
+        <li data-i18n="kt_tax"><strong>Taxes:</strong> QSpot is not currently registered for GST/HST, so no GST/HST is added. If that changes, we will give at least 30 days' advance notice and show tax separately before you pay.</li>
+        <li data-i18n="kt_cancel"><strong>Cancellation &amp; refunds:</strong> Cancel anytime without charge or penalty from your <a href="account.html" style="text-decoration:underline;">Account page</a>. No phone call required. Monthly cancellations take effect at the end of the paid period; if you expressly renew a fixed quarterly or annual term and later cancel, you receive a prorated refund for the unused portion within 15 days.</li>
+        <li data-i18n="kt_copy"><strong>Written contract &amp; updates:</strong> We email your subscription confirmation and terms within 15 days. We give at least 30 days' advance written notice before any price or material term change, and you may refuse and cancel without penalty (<a href="terms.html" style="text-decoration:underline;">Terms</a>, sections 11 &amp; 23).</li>
+      </ul>
+    </div>
+
     <!-- Signed out: how to join, then the sign-in card. The OAuth return lands
          back on this page, which restores the plan picked above. -->
     <div id="signin-step" class="hidden">
@@ -179,6 +194,12 @@
         signout_all_confirm: "Sign out of QSpot on every device, including this browser?\n\nYou'll need to sign in again on each device, and a new security code will be required. Devices with the app already open may take up to an hour to be signed out.",
         too_many: "Too many attempts. Please wait a few minutes and try again.",
         signout_all_failed: "Could not sign out of all devices. Please try again from the account page.",
+        kt_price_monthly: "{price} {cur} per month (recurring).",
+        kt_price_quarterly: "{price} {cur} for the first 3 months, then {monthly} {cur} per month.",
+        kt_price_yearly: "{price} {cur} for the first year, then {monthly} {cur} per month.",
+        kt_trial: "{n}-day free trial for first-time members. Card required, not charged until the trial ends; we send a written reminder before it ends. Cancel beforehand and pay nothing.",
+        kt_renew_monthly: "Renews automatically month to month until you cancel.",
+        kt_renew_fixed: "Does not auto-renew for another fixed term; continues month to month at the then-current monthly rate unless you cancel or choose to renew in the last 90 days. We send written reminders 60–90 days and 30–60 days before the term ends.",
       },
       fr: {
         doc_title: "QSpot Premium : frais réduits sur QSpot Marché",
@@ -227,6 +248,19 @@
         signout_all_confirm: "Se déconnecter de QSpot sur tous les appareils, y compris ce navigateur?\n\nVous devrez vous reconnecter sur chaque appareil, et un nouveau code de sécurité sera requis. Les appareils où l'application est déjà ouverte peuvent prendre jusqu'à une heure pour être déconnectés.",
         too_many: "Trop de tentatives. Veuillez patienter quelques minutes et réessayer.",
         signout_all_failed: "Impossible de se déconnecter de tous les appareils. Veuillez réessayer à partir de la page de votre compte.",
+        kt_h: "Conditions clés de l'abonnement",
+        kt_lbl_price: "Prix et facturation :",
+        kt_lbl_trial: "Essai gratuit :",
+        kt_lbl_renewal: "Renouvellement :",
+        kt_price_monthly: "{price} {cur} par mois (récurrent).",
+        kt_price_quarterly: "{price} {cur} pour les 3 premiers mois, puis {monthly} {cur} par mois.",
+        kt_price_yearly: "{price} {cur} pour la première année, puis {monthly} {cur} par mois.",
+        kt_trial: "Essai gratuit de {n} jours pour les nouveaux membres. Carte requise, aucun montant débité avant la fin de l'essai; nous envoyons un rappel écrit avant son expiration. Résiliez avant et vous ne payez rien.",
+        kt_renew_monthly: "Se renouvelle automatiquement de mois en mois jusqu'à résiliation.",
+        kt_renew_fixed: "Ne se renouvelle pas automatiquement pour une autre durée déterminée; se poursuit de mois en mois au tarif mensuel en vigueur, sauf résiliation ou choix de renouveler dans les 90 derniers jours. Nous envoyons des rappels écrits de 60 à 90 jours et de 30 à 60 jours avant la fin de la durée.",
+        kt_tax: "<strong>Taxes :</strong> QSpot n'est pas actuellement inscrite aux fins de la TPS/TVH; aucune TPS/TVH n'est ajoutée. Si cela change, nous donnerons un préavis d'au moins 30 jours et afficherons la taxe séparément avant le paiement.",
+        kt_cancel: '<strong>Résiliation et remboursements :</strong> Résiliez en tout temps sans frais ni pénalité à partir de votre <a href="account.html" style="text-decoration:underline;">page de compte</a>. Aucun appel téléphonique requis. Les résiliations mensuelles prennent effet à la fin de la période payée; si vous choisissez expressément de renouveler une durée déterminée trimestrielle ou annuelle puis résiliez, vous recevez un remboursement au prorata pour la portion inutilisée dans les 15 jours.',
+        kt_copy: '<strong>Contrat écrit et modifications :</strong> Nous envoyons par courriel votre confirmation d\'abonnement et les conditions dans les 15 jours. Nous donnons un préavis écrit d\'au moins 30 jours avant toute modification de prix ou de condition importante, et vous pouvez la refuser et résilier sans pénalité (<a href="conditions.html" style="text-decoration:underline;">Conditions</a>, articles 11 et 23).',
       },
     };
     const t = (k, v) => qsT(I18N, k, v);
@@ -235,6 +269,7 @@
     const noticeEl  = document.getElementById("notice");
     const loadingEl = document.getElementById("loading");
     let selectedPlan = "yearly";
+    let pricingData = null;
 
     // ── Pricing ──────────────────────────────────────────────────────────────
     // 🔴 THE BUTTON STAYS DISABLED UNTIL A PRICE IS ON SCREEN. Checkout would
@@ -295,11 +330,50 @@
         document.getElementById("px-trial").textContent = t("trial_len", { n: p.trialDays });
         document.getElementById("px-trial-benefit").textContent = t("trial_benefit", { n: p.trialDays });
       }
+      pricingData = p;
       if (!p.yearly) selectPlan("monthly");
       try { const saved = sessionStorage.getItem(PLAN_KEY); if (saved) selectPlan(saved); } catch (e) {}
+      updateDisclosure();
       subscribeBtn.disabled = false;
     }
     fillPricing();
+
+    function updateDisclosure() {
+      if (!pricingData) return;
+      const cur = (pricingData.currency || "cad").toUpperCase();
+      const mPrice = formatMoney(pricingData.monthly.amountCents, cur);
+      const priceEl = document.getElementById("kt-price");
+      const renewEl = document.getElementById("kt-renewal");
+      const trialRow = document.getElementById("kt-trial-row");
+      const trialEl = document.getElementById("kt-trial");
+
+      if (selectedPlan === "quarterly" && pricingData.quarterly) {
+        priceEl.textContent = t("kt_price_quarterly", {
+          price: formatMoney(pricingData.quarterly.amountCents, cur),
+          monthly: mPrice,
+          cur,
+        });
+        renewEl.textContent = t("kt_renew_fixed");
+      } else if (selectedPlan === "yearly" && pricingData.yearly) {
+        priceEl.textContent = t("kt_price_yearly", {
+          price: formatMoney(pricingData.yearly.amountCents, cur),
+          monthly: mPrice,
+          cur,
+        });
+        renewEl.textContent = t("kt_renew_fixed");
+      } else {
+        priceEl.textContent = t("kt_price_monthly", { price: mPrice, cur });
+        renewEl.textContent = t("kt_renew_monthly");
+      }
+
+      if (typeof pricingData.trialDays === "number" && pricingData.trialDays > 0) {
+        trialEl.textContent = t("kt_trial", { n: pricingData.trialDays });
+        trialRow.classList.remove("hidden");
+      } else {
+        trialRow.classList.add("hidden");
+      }
+      document.getElementById("key-terms").classList.remove("hidden");
+    }
 
     // The plan picked before signing in survives the OAuth round trip
     // (sessionStorage; best-effort — a blocked store just falls back to yearly).
@@ -310,6 +384,7 @@
       document.querySelectorAll(".plan").forEach((p) => p.classList.remove("selected"));
       el.classList.add("selected");
       selectedPlan = name;
+      updateDisclosure();
       return true;
     }
     document.querySelectorAll(".plan").forEach((el) => {
