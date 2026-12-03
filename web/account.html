@@ -46,6 +46,8 @@
 
   <div id="login-container" class="hidden" style="width:100%;max-width:420px;"></div>
 
+  <p id="signed-in-as" class="hidden" style="width:100%;max-width:420px;margin:0 0 12px;font-size:0.9rem;text-align:center;color:var(--text-dim);"><span data-i18n="signed_in_as">Signed in as</span> <strong id="signed-in-name" style="color:var(--text);"></strong></p>
+
   <!-- No subscription -->
   <div id="no-sub" class="hidden" style="width:100%;max-width:420px;">
     <div class="card">
@@ -335,6 +337,7 @@
         h_sub: "Pour l'application QSpot Marketplace de QSpot Technologies Inc.",
         h_delete: '<a href="#delete-account" style="text-decoration:underline;">Comment supprimer votre compte</a>',
         loading: "Chargement…",
+        signed_in_as: "Connecté en tant que",
         nosub_h: "Aucun abonnement actif", nosub_p: "Vous n'avez pas encore d'abonnement QSpot Premium.", nosub_cta: "Voir les forfaits",
         m_h: "Votre abonnement", m_status: "Statut", m_plan: "Forfait",
         cp_h: "Changer de forfait",
@@ -674,6 +677,17 @@
       }
     }
 
+    function renderAccountName() {
+      const banner = document.getElementById("signed-in-as");
+      const name = row && typeof row.display_name === "string" ? row.display_name.trim() : "";
+      if (name) {
+        document.getElementById("signed-in-name").textContent = name;
+        show(banner);
+      } else {
+        hide(banner);
+      }
+    }
+
     function renderEmailPrefs() {
       // CASL email-preferences card — shown for every signed-in user whose row
       // loaded (member or not). CASL express consent: the toggle is ON only when the
@@ -689,10 +703,12 @@
       hide(loadingEl);
       if (!row) {
         // Row failed to load — show the no-sub fallback without prefs.
+        hide(document.getElementById("signed-in-as"));
         hide(document.getElementById("manage"));
         show(document.getElementById("no-sub"));
         return;
       }
+      renderAccountName();
       renderEmailPrefs();
       if (!isPremiumStatus(row.subscription_status)) {
         hide(document.getElementById("manage"));
@@ -875,7 +891,7 @@
       if (ok) {
         // The session is gone — hide every signed-in panel rather than reloading,
         // so the confirmation stays readable.
-        ["manage", "no-sub", "email-prefs", "security", "danger-zone"].forEach(
+        ["signed-in-as", "manage", "no-sub", "email-prefs", "security", "danger-zone"].forEach(
           (id) => hide(document.getElementById(id)));
         setNotice(noticeEl, "success", t("so_done"));
       } else if (status === 429) {
@@ -914,7 +930,7 @@
       // Deletion scheduled (7-day grace) — clear the local session (no reload
       // so the confirmation stays visible).
       try { await sb.auth.signOut(); } catch (_e) { /* session already invalid */ }
-      ["manage", "no-sub", "email-prefs", "danger-zone"].forEach(
+      ["signed-in-as", "manage", "no-sub", "email-prefs", "danger-zone"].forEach(
         (id) => hide(document.getElementById(id)));
       setNotice(noticeEl, "success", data.deleted ? t("del_deleted") : t("del_scheduled"));
     }
